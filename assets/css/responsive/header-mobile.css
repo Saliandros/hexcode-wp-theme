@@ -1,0 +1,42 @@
+/* header - mobil. */
+@media (max-width: 30rem) {
+    .site-header {
+        width: 100%;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .site-branding {
+        width: 100%;
+    }
+
+    .site-header .custom-logo {
+        width: var(--logo-bredde, 5rem);
+        flex: 0 1 var(--logo-bredde, 5rem);
+    }
+
+    .site-header {
+        align-items: flex-start;
+    }
+
+    .site-header.menu-klar {
+        flex-wrap: nowrap;
+    }
+
+    .site-branding {
+        flex: 1 1 0;
+        width: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .site-header .custom-logo {
+        flex: 0 1 auto;
+    }
+
+    .logo-tekst {
+        flex: 0 1 auto;
+        max-width: 100%;
+    }
+}

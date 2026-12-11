@@ -1,0 +1,20 @@
+/* sidebar - mobil. */
+@media (max-width: 30rem) {
+    .site-main {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 1.5rem;
+        padding: 1rem;
+    }
+
+    .secondary-navigation,
+    .main-content {
+        flex: 0 1 auto;
+        width: 100%;
+    }
+
+    .secondary-menu a {
+        min-height: 2.75rem;
+        padding-block: 0.75rem;
+    }
+}

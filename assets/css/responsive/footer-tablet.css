@@ -1,0 +1,31 @@
+@media (min-width: 30.001rem) and (max-width: 48rem) {
+    .footer-indhold {
+        gap: 1.5rem;
+    }
+
+    .footer-menuer {
+        gap: 1.5rem;
+    }
+
+    .site-footer[data-navigation-type="sidebar"][data-menu-alignment="right"] .footer-indhold {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .footer-logo-billede {
+        width: 7.5rem;
+    }
+
+    .site-footer[data-menu-alignment="right"] {
+        width: 100%;
+        padding: 1rem;
+    }
+
+    .site-footer {
+        width: 100%;
+        padding: 1.5rem 1rem;
+    }
+
+    .footer-menu {
+        gap: 0.5rem 1.5rem;
+    }
+}

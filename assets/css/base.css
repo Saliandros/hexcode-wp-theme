@@ -1,0 +1,20 @@
+/* Sidens grundlæggende udseende. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #f5f5f5;
+    font-family: Arial, sans-serif;
+}
+
+/* Billeder og video må ikke presse indholdet ud over skærmens bredde. */
+img,
+video {
+    max-width: 100%;
+    height: auto;
+}
+

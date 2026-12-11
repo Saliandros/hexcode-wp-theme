@@ -1,0 +1,67 @@
+@media (max-width: 30rem) {
+    .footer-menuer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.5rem;
+    }
+
+    .site-footer[data-navigation-type="sidebar"] .footer-navigation {
+        flex: 0 1 auto;
+        width: 100%;
+    }
+    .site-footer[data-menu-alignment="right"] .footer-indhold {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .footer-logo-billede {
+        width: 6.25rem;
+    }
+
+    .site-footer[data-menu-alignment="right"] {
+        width: 100%;
+        padding: 1rem;
+    }
+
+    .site-footer {
+        width: 100%;
+        padding: 1.25rem 1rem;
+    }
+
+    .footer-menu {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .footer-menu > li + li {
+        border-block-start: 1px solid rgb(255 255 255 / 12%);
+    }
+
+    .footer-menu > li > a {
+        justify-content: center;
+        padding-block: 0.75rem;
+    }
+
+    .site-footer[data-menu-alignment="right"] .footer-menu > li > a {
+        display: flex;
+        min-height: 2.75rem;
+        padding-block: 0.75rem;
+        justify-content: flex-end;
+        text-align: right;
+    }
+
+    .footer-menu .sub-menu {
+        padding-inline-start: 1rem;
+        padding-block-end: 0.5rem;
+    }
+
+    /* Bevar trykflader på mobil, men undgå ekstra luft mellem sidemenuens links. */
+    .site-footer[data-navigation-type="sidebar"] .footer-menu {
+        gap: 0;
+    }
+
+    .site-footer[data-navigation-type="sidebar"] .footer-menu a {
+        min-height: 2.75rem;
+        padding-block: 0.5rem;
+    }
+}

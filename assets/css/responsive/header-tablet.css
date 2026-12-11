@@ -1,0 +1,37 @@
+/* header - tablet. */
+@media (min-width: 30.001rem) and (max-width: 48rem) {
+    .site-header {
+        width: 100%;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .site-branding {
+        width: 100%;
+    }
+
+    .site-header .custom-logo {
+        width: var(--logo-bredde, 5rem);
+        flex: 0 1 var(--logo-bredde, 5rem);
+    }
+
+    .site-branding {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .logo-tekst {
+        
+        flex: 0 1 auto;
+        text-align: left;
+    }
+
+    .site-header:has(.site-navigation.menu-klar[data-tablet-burger="true"]) {
+        flex-wrap: nowrap;
+    }
+
+    .site-header:has(.site-navigation.menu-klar[data-tablet-burger="true"]) .site-branding {
+        flex: 1 1 0;
+        width: auto;
+    }
+}

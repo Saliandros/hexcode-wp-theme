@@ -1,0 +1,122 @@
+/* Footerens menu og eventuelle undermenuer. */
+.footer-menu,
+.footer-menu .sub-menu {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.footer-menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 2rem;
+    max-width: 75rem;
+    margin-inline: auto;
+}
+
+.footer-menu li {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.site-footer[data-menu-alignment="right"] .footer-menu {
+    justify-content: flex-end;
+    gap: 0.5rem 1.5rem;
+    max-width: none;
+    margin-inline-end: 0;
+    font-size: var(--menu-stoerrelse, 1rem);
+}
+
+.site-footer[data-menu-alignment="right"] .footer-menu a {
+    display: block;
+    min-height: 0;
+    padding: 0.5rem 0;
+}
+
+.footer-menu a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-block: 0.5rem;
+    color: inherit;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+/* Brug samme valg af hovereffekt som hovedmenuen. */
+.site-footer:is([data-hover-effect="underline"], [data-hover-effect="left"], [data-hover-effect="right"]) .footer-menu a {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-size: 0% 0.0625rem;
+    transition: background-size 0.2s ease;
+}
+
+.site-footer[data-hover-effect="underline"] .footer-menu a {
+    background-position: center bottom;
+}
+
+.site-footer[data-hover-effect="left"] .footer-menu a {
+    background-position: left bottom;
+}
+
+.site-footer[data-hover-effect="right"] .footer-menu a {
+    background-position: right bottom;
+}
+
+.site-footer:is([data-hover-effect="underline"], [data-hover-effect="left"], [data-hover-effect="right"]) .footer-menu a:is(:hover, :focus-visible) {
+    background-size: 100% 0.0625rem;
+}
+
+.footer-menu a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 0.25rem;
+    border-radius: 0.125rem;
+}
+
+.site-footer .footer-menu a:hover,
+.site-footer .footer-menu a:focus-visible {
+    color: var(--hover-farve, currentColor);
+}
+
+.site-footer[data-hover-effect] .footer-menu .current-menu-item > a,
+.site-footer[data-hover-effect] .footer-menu a[aria-current="page"],
+.site-footer[data-hover-effect] .footer-menu a:active {
+    background-image: none;
+    color: var(--aktiv-farve, currentColor);
+}
+
+.footer-menu .sub-menu {
+    padding-inline-start: 1rem;
+}
+
+/* Sidebar-typen samler menupunkterne lodret i en blok. */
+.site-footer[data-navigation-type="sidebar"] .footer-menu {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.125rem;
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+}
+
+.site-footer[data-navigation-type="sidebar"][data-menu-alignment="right"] .footer-menu {
+    margin-inline-start: auto;
+    margin-inline-end: 0;
+}
+
+.site-footer[data-navigation-type="sidebar"] .footer-menu a {
+    display: block;
+    min-height: 0;
+    padding-block: 0.25rem;
+}
+
+.site-footer[data-navigation-type="sidebar"][data-menu-alignment="right"] .footer-menu a {
+    text-align: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-footer[data-hover-effect] .footer-menu a {
+        transition: none;
+    }
+}

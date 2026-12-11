@@ -1,0 +1,214 @@
+/* Fjern listens standardudseende og placer hovedmenuens links vandret. */
+.site-navigation {
+    min-width: 0;
+    max-width: 100%;
+    font-size: var(--menu-stoerrelse, 1rem);
+}
+
+:is(.primary-menu, .secondary-menu),
+:is(.primary-menu, .secondary-menu) .sub-menu {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.primary-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+}
+
+.primary-menu li,
+.secondary-menu li {
+    min-width: 0;
+    max-width: 100%;
+}
+
+:is(.primary-menu, .secondary-menu) a {
+    display: block;
+    padding: 0.5rem 0;
+    color: inherit;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+/* Vis både musens placering, tastaturfokus og den aktuelle side. */
+.secondary-menu a:hover,
+.secondary-menu a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+}
+
+/* Baggrundslinjen kan følge ombrudte links uden at ændre linkets størrelse. */
+.site-navigation:is([data-hover-effect="underline"], [data-hover-effect="left"], [data-hover-effect="right"]) .primary-menu a {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-size: 0% 0.0625rem;
+    transition: background-size 0.2s ease;
+}
+
+.site-navigation[data-hover-effect="underline"] .primary-menu a {
+    background-position: center bottom;
+}
+
+.site-navigation[data-hover-effect="left"] .primary-menu a {
+    background-position: left bottom;
+}
+
+.site-navigation[data-hover-effect="right"] .primary-menu a {
+    background-position: right bottom;
+}
+
+.site-navigation:is([data-hover-effect="underline"], [data-hover-effect="left"], [data-hover-effect="right"]) .primary-menu a:is(:hover, :focus-visible) {
+    background-size: 100% 0.0625rem;
+}
+
+/* Den aktuelle side markeres med aktivfarven og får ingen hoverlinje. */
+.site-navigation[data-hover-effect] .primary-menu .current-menu-item > a,
+.site-navigation[data-hover-effect] .primary-menu a[aria-current="page"],
+.site-navigation[data-hover-effect] .primary-menu a:active {
+    text-decoration: none;
+    background-image: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-navigation .primary-menu a {
+        transition: none;
+    }
+}
+
+/* Undermenuer vises indrykket, så alle links også kan nås uden mus. */
+:is(.primary-menu, .secondary-menu) .sub-menu {
+    padding-inline-start: 1rem;
+}
+
+/* Hoverfarven gælder også tastaturfokus i headeren. */
+.site-header .primary-menu a:hover,
+.site-header .primary-menu a:focus-visible,
+.site-branding.titel-hover:hover .logo-tekst,
+.site-branding.titel-hover:focus-visible .logo-tekst {
+    color: var(--hover-farve, currentColor);
+}
+
+.site-branding.titel-hover:hover .site-motto,
+.site-branding.titel-hover:focus-visible .site-motto,
+.site-branding:active .site-motto {
+    color: inherit;
+}
+
+/* Markér den aktuelle menuside samt links, mens de trykkes ned. */
+.site-header .primary-menu .current-menu-item > a,
+.site-header .primary-menu a[aria-current="page"],
+.site-header .primary-menu a:active,
+.site-branding:active .logo-tekst {
+    color: var(--aktiv-farve, currentColor);
+}
+
+/* Skjul også flex-elementer, når menuens JavaScript sætter hidden. */
+.site-navigation [hidden] {
+    display: none;
+}
+
+.menu-knap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+.burger-ikon {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    width: 1.25rem;
+}
+
+.burger-ikon span {
+    height: 0.125rem;
+    background: currentColor;
+}
+
+/* Mobilmenuen ligger oven på siden i browserens dialoglag. */
+.mobilmenu {
+    position: fixed;
+    inset: 0 0 0 auto;
+    margin: 0 0 0 auto;
+    width: min(85vw, 22rem);
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    padding: 1.25rem;
+    border: 0;
+    color: inherit;
+    background: var(--header-baggrund, #f5f5f5);
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+}
+
+.mobilmenu[open] {
+    animation: menu-ind 0.25s ease-out;
+}
+
+.mobilmenu[open].lukker {
+    animation: menu-ud 0.25s ease-in forwards;
+}
+
+.mobilmenu::backdrop {
+    background: rgb(0 0 0 / 50%);
+}
+
+.mobilmenu-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-block-end: 1rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+/* Panelets links står lodret, også når burgermenu bruges på tablet. */
+.mobilmenu .primary-menu {
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.mobilmenu .primary-menu a {
+    min-height: 2.75rem;
+    padding-block: 0.75rem;
+}
+
+.menu-luk {
+    font-size: 2rem;
+    line-height: 1;
+}
+
+body.mobilmenu-aaben {
+    overflow: hidden;
+}
+
+@keyframes menu-ind {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}
+
+@keyframes menu-ud {
+    from { transform: translateX(0); }
+    to { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mobilmenu[open],
+    .mobilmenu[open].lukker {
+        animation: none;
+    }
+}
+

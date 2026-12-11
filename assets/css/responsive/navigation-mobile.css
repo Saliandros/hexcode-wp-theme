@@ -1,0 +1,26 @@
+/* navigation - mobil. */
+@media (max-width: 30rem) {
+    .site-navigation {
+        width: 100%;
+    }
+
+    .site-navigation.menu-klar {
+        flex: 0 0 auto;
+        width: auto;
+        margin-inline-start: auto;
+    }
+
+    .primary-menu {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .menu-knap {
+        margin-block-end: 0.5rem;
+    }
+
+    .primary-menu a {
+        min-height: 2.75rem;
+        padding-block: 0.75rem;
+    }
+}

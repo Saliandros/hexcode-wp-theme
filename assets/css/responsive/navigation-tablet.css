@@ -1,0 +1,16 @@
+/* navigation - tablet. */
+@media (min-width: 30.001rem) and (max-width: 48rem) {
+    .site-navigation {
+        width: 100%;
+    }
+
+    .primary-menu {
+        justify-content: center;
+    }
+
+    .site-navigation.menu-klar[data-tablet-burger="true"] {
+        flex: 0 0 auto;
+        width: auto;
+        margin-inline-start: auto;
+    }
+}

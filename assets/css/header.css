@@ -1,0 +1,64 @@
+/* Lad menuen stå til højre og give plads til en ny række på små skærme. */
+.site-header {
+    /* Padding og kant tæller med i bredden; en smallere header centreres. */
+    width: var(--header-bredde, 100%);
+    min-width: min(100%, 20rem);
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding: 1rem 2rem;
+}
+
+/* Placer logo og titel ved siden af hinanden og centrer dem lodret. */
+.site-branding {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: 100%;
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Titel og motto står over hinanden ved siden af logoet. */
+.logo-tekst {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+    flex: 1 1 0;
+    overflow-wrap: anywhere;
+}
+
+/* Den valgfrie linje følger tekstblokkens bredde og farve. */
+.titel-motto-linje {
+    display: block;
+    color: var(--titel-farve, #000000);
+    border-top: var(--linje-tykkelse, 0.0625rem) solid currentColor;
+}
+
+.site-motto {
+    color: var(--motto-farve, currentColor);
+    font-size: var(--motto-stoerrelse, 1rem);
+    font-weight: 400;
+}
+
+/* Webstedstitlen ved siden af logoet. */
+.site-title {
+    font-size: var(--titel-stoerrelse, 1.5rem);
+    font-weight: 700;
+}
+
+/* Samme størrelse for standardlogo og Customizer-logo; bevar proportionerne. */
+.site-header .custom-logo {
+    display: block;
+    width: var(--logo-bredde, 9.375rem);
+    max-width: 100%;
+    height: auto;
+    min-width: 0;
+    object-fit: contain;
+}
+
